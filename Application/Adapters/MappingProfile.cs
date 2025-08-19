@@ -24,6 +24,8 @@ namespace Aviva.PaymentOrders.Application.Adapters
             //     .ForMember(dest => dest.ProductDescription, opt => opt.MapFrom(src => src.Product.Description))
 
             CreateMap<OrderDetailDTO, PaymentOrderDetail>()
+                .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
+                .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore())
                 .ForMember(dest => dest.Product, opt => opt.Ignore())
                 .ForMember(dest => dest.PaymentOrder, opt => opt.Ignore())
                 .ForMember(dest => dest.PaymentOrderId, opt => opt.MapFrom(src => src.PaymentOrderId))

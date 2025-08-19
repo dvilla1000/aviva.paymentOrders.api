@@ -1,6 +1,7 @@
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerUI;
 using Aviva.PaymentOrders.Application.Adapters;
+using Aviva.PaymentOrders.Domain.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +34,9 @@ builder.Services.AddScoped<Aviva.PaymentOrders.Application.Services.ProductServi
 builder.Services.AddScoped<Aviva.PaymentOrders.DataInfrastructure.Repositories.OrdersRepository>();
 builder.Services.AddScoped<Aviva.PaymentOrders.Application.Services.OrderService>();
 builder.Services.AddScoped<Aviva.PaymentOrders.DataInfrastructure.Data.InMemoryContext>();
+
+builder.Services.AddScoped<Aviva.PaymentOrders.Domain.Contracts.ICRUDRepository<Product>, Aviva.PaymentOrders.DataInfrastructure.Repositories.ProductsRepository>();
+builder.Services.AddScoped<Aviva.PaymentOrders.Domain.Contracts.ICRUDRepository<PaymentOrder>, Aviva.PaymentOrders.DataInfrastructure.Repositories.OrdersRepository>();
 
 builder.Services.AddAutoMapper(typeof(MappingProfile).Assembly);
     

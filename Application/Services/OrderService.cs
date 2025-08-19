@@ -16,11 +16,11 @@ namespace Aviva.PaymentOrders.Application.Services
     // OrderService is a service class that provides methods to interact with Order entities.
     public class OrderService
     {
-        private readonly OrdersRepository _repository;
+        private readonly ICRUDRepository<PaymentOrder> _repository;
         private readonly IMapper _mapper;
         private readonly IPaymentProviderFactory _paymentProviderFactory;
 
-        public OrderService(OrdersRepository repository, IMapper mapper, IPaymentProviderFactory paymentProviderFactory)
+        public OrderService(ICRUDRepository<PaymentOrder> repository, IMapper mapper, IPaymentProviderFactory paymentProviderFactory)
         {
             _repository = repository;
             _mapper = mapper;
@@ -69,7 +69,7 @@ namespace Aviva.PaymentOrders.Application.Services
         }
 
         // AddOrderAsync maps the OrderDTO to a Order entity and adds it to the repository.
-        public async Task<OrderDTO> AddOrderAsync(OrderDTO orderDTO)
+        public virtual async Task<OrderDTO> AddOrderAsync(OrderDTO orderDTO)
         {
             try
             {
@@ -83,14 +83,24 @@ namespace Aviva.PaymentOrders.Application.Services
                                 
                 orderDTO.Status = "Pending"; // Default status for new orders
                 var order = _mapper.Map<PaymentOrder>(orderDTO);
+                if (order == null)
+                    throw new ValidationException("Map Order data is null");
                 IPaymentProvider paymentProvider = _paymentProviderFactory.CreatePaymentProvider(order); // Create the payment provider based on the order details
+                if (paymentProvider == null)
+                    throw new ValidationException("Payment provider is null");
                 PaymentOrderExternal orderExternal = await paymentProvider.CreatePaymentOrderAsync(order);
+                if (orderExternal == null)
+                    throw new ValidationException("Order API fail");
                 order.ProviderName = paymentProvider.ProviderName; 
                 order.OrderIdProvider = orderExternal.OrderId; 
                 order.Status = orderExternal.Status;
                 order.ProviderRef = JsonSerializer.Serialize(orderExternal); // Store the response from the payment provider.
-                // Add the order to the repository
+                                                                             // Add the order to the repository
+                if (order == null)
+                    throw new ValidationException("PaymentOrder is null");
                 order = await _repository.AddAsync(order);
+                if (order == null)
+                    throw new ValidationException("PaymentOrder in Repository is null");
                 orderDTO = _mapper.Map<OrderDTO>(order);
                 // Return the created order DTO
                 return orderDTO;

@@ -11,9 +11,9 @@ namespace Aviva.PaymentOrders.DataInfrastructure.ServiceAgents.PaymentOrders
     public abstract class PaymentProvider : IPaymentProvider
     {
         protected readonly HttpClient _httpClient;
-        protected readonly ILogger<PagaFacilProvider> _logger;
+        protected readonly ILogger<IPaymentProvider> _logger;
 
-        public PaymentProvider(HttpClient httpClient, ILogger<PagaFacilProvider> logger)
+        public PaymentProvider(HttpClient httpClient, ILogger<IPaymentProvider> logger)
         {
             _httpClient = httpClient;
             _logger = logger;

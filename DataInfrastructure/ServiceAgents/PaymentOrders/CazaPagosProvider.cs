@@ -10,7 +10,7 @@ namespace Aviva.PaymentOrders.DataInfrastructure.ServiceAgents.PaymentOrders
     public class CazaPagosProvider : PaymentProvider
     {
         public override string ProviderName => "CazaPagos";
-        public CazaPagosProvider(HttpClient httpClient, ILogger<PagaFacilProvider> logger)
+        public CazaPagosProvider(HttpClient httpClient, ILogger<CazaPagosProvider> logger)
         : base(httpClient, logger)
         {
         }

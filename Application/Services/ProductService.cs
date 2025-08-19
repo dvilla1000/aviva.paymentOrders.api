@@ -13,10 +13,10 @@ namespace Aviva.PaymentOrders.Application.Services
     // ProductService is a service class that provides methods to interact with Product entities.
     public class ProductService
     {
-        private readonly ProductsRepository _repository;
+        private readonly ICRUDRepository<Product> _repository;
         private readonly IMapper _mapper;
 
-        public ProductService(ProductsRepository repository, IMapper mapper)
+        public ProductService(ICRUDRepository<Product> repository, IMapper mapper)
         {
             _repository = repository;
             _mapper = mapper;
@@ -63,7 +63,7 @@ namespace Aviva.PaymentOrders.Application.Services
         }
 
         // AddProductAsync maps the ProductDTO to a Product entity and adds it to the repository.
-        public async Task<ProductDTO> AddProductAsync(ProductDTO productDto)
+        public virtual async Task<ProductDTO> AddProductAsync(ProductDTO productDto)
         {
             try
             {
